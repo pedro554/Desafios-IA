@@ -1,0 +1,40 @@
+Desafio de lógica - Python - 29/11/2026
+
+Pico de atendimentos simultâneos
+
+Dada uma lista de atendimentos, encontre a maior quantidade de atendimentos
+simultâneos e o primeiro minuto em que essa quantidade é atingida.
+
+Cada atendimento é representado por uma tupla (inicio, fim). Ele está ativo
+no minuto t quando inicio <= t < fim. Um atendimento que termina no mesmo
+minuto em que outro começa não conta como simultâneo com ele.
+
+Retorne uma tupla (quantidade, minuto). Se o pico ocorrer em mais de um
+minuto, retorne o menor deles. Para uma lista vazia, retorne (0, -1).
+
+Assinatura:
+
+def pico_de_atendimentos(atendimentos: list[tuple[int, int]]) -> tuple[int, int]:
+    pass
+
+Exemplos:
+
+[(4, 9), (0, 5), (2, 6)]                  -> (3, 4)
+[(1, 4), (2, 4), (4, 8), (4, 6), (5, 7)]  -> (3, 5)
+[(8, 10), (1, 3), (8, 11), (2, 4)]         -> (2, 2)
+[]                                         -> (0, -1)
+
+Restrições:
+
+- 0 <= len(atendimentos) <= 200_000.
+- 0 <= inicio < fim <= 10**9.
+- A lista pode estar fora de ordem e conter intervalos iguais. Cada intervalo
+  representa um atendimento distinto.
+
+Casos de borda para considerar:
+
+- Um único atendimento.
+- Vários atendimentos com exatamente o mesmo intervalo.
+- Um atendimento começa no mesmo minuto em que outro termina.
+- Dois minutos diferentes atingem o mesmo pico.
+- Os horários são muito grandes em relação ao número de atendimentos.

@@ -37,3 +37,4 @@ __recovery/
 
 # Rust
 target/
+python/.idea/
