@@ -1,0 +1,36 @@
+Desafio de lógica — 30/11/2026
+
+Linguagem: Rust
+Título: Maior trecho com até k produtos distintos
+
+Você recebe uma sequência de códigos de produtos na ordem em que ocorreram.
+Retorne o comprimento do maior trecho contíguo que contém, no máximo, k
+códigos distintos.
+
+Cada ocorrência conta para o comprimento do trecho. Um código repetido
+conta uma única vez para o limite de códigos distintos. O trecho deve
+preservar a ordem original e não pode pular posições.
+
+Se nenhum trecho não vazio atender à condição, retorne 0. Isso inclui
+uma lista vazia ou k igual a 0.
+
+Assinatura:
+
+pub fn maior_trecho(produtos: &[i32], k: usize) -> usize
+
+Exemplos:
+
+produtos = [4, 2, 4, 3, 3, 2, 2], k = 2 -> 4
+O trecho [3, 3, 2, 2] tem quatro ocorrências e dois códigos distintos.
+
+produtos = [5, 5, 8, 5, 5, 5], k = 1 -> 3
+O trecho [5, 5, 5] tem três ocorrências e um código distinto.
+
+produtos = [8, 3, 8, 9], k = 3 -> 4
+A sequência inteira contém três códigos distintos.
+
+Restrições:
+
+- 0 <= produtos.len() <= 200_000.
+- 0 <= k <= 200_000.
+- Cada código pode ser qualquer valor do tipo i32.
