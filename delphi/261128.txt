@@ -1,0 +1,43 @@
+Desafio de lógica - Delphi - 28/11/2026
+
+Maior intervalo equilibrado
+
+Dado um vetor de movimentos inteiros, retorne o comprimento do maior trecho
+consecutivo cuja soma seja zero. Se nenhum trecho não vazio somar zero,
+retorne 0.
+
+Um trecho começa e termina em posições do vetor e inclui todos os elementos
+entre elas. A soma parcial pode assumir qualquer valor. Um trecho válido
+pode conter outros trechos válidos, e o maior pode ocupar o vetor inteiro.
+
+Assinatura
+
+function MaiorIntervaloEquilibrado(const Movimentos: TArray<Integer>): Integer;
+
+Restrições
+
+- O vetor pode ter de 0 a 200.000 elementos.
+- Cada valor vai de -1.000.000.000 a 1.000.000.000.
+
+Exemplos
+
+[7, 4, -1, -3, 0, 8] -> 4 (trecho [4, -1, -3, 0])
+[2, -2, 5, -5]       -> 4
+[3, 1, 2]            -> 0
+[]                   -> 0
+[0]                  -> 1
+[-7]                 -> 0
+
+Casos adicionais
+
+[2, -1, 4]           -> 0
+[7, 0, 5]            -> 1
+[0, 0, 0, 0]         -> 4
+[8, 3, -1, -2, 7]    -> 3
+[9, 2, 0, -2]        -> 3
+[4, -4, 9, 3, -3]    -> 2
+[4, -4, 2, -1, -1, 7] -> 5
+
+Caso de desempenho
+
+199.999 valores iguais a 1, seguidos de -199.999 -> 200.000
