@@ -1,0 +1,44 @@
+Desafio de lógica — 01/12/2026
+
+Linguagem: Delphi
+Título: Ordem de execução das migrações
+
+Você precisa executar N migrações de banco de dados, identificadas pelos
+números de 0 a N - 1. Algumas migrações dependem de outras. Cada par (A, B)
+indica que a migração A deve ser executada antes da migração B.
+
+Retorne True se existir uma ordem que permita executar todas as migrações
+respeitando as dependências. Retorne False se houver um ciclo, inclusive
+quando uma migração depende dela mesma.
+
+Tipos e assinatura:
+
+type
+  TDependencia = record
+    Anterior: Integer;
+    Posterior: Integer;
+  end;
+
+function PodeExecutarMigracoes(N: Integer;
+  const Dependencias: array of TDependencia): Boolean;
+
+Exemplos:
+
+N = 4, Dependencias = [(0, 2), (1, 2), (2, 3)] -> True
+N = 3, Dependencias = [(0, 1), (1, 2), (2, 0)] -> False
+N = 5, Dependencias = [(0, 1), (2, 3), (3, 2)] -> False
+
+Restrições:
+
+- 0 <= N <= 100.000.
+- A lista pode ter até 200.000 dependências.
+- Anterior e Posterior são IDs válidos entre 0 e N - 1.
+- As dependências podem aparecer em qualquer ordem e conter pares repetidos.
+- Uma migração pode depender dela mesma.
+
+Casos de borda:
+
+N = 0, Dependencias = [] -> True
+N = 3, Dependencias = [] -> True
+N = 1, Dependencias = [(0, 0)] -> False
+N = 2, Dependencias = [(1, 0), (1, 0)] -> True
