@@ -1,0 +1,29 @@
+Desafio de lógica de 03/12/2026 · Rust · Médio
+Pares de lotes
+
+Dada uma lista de quantidades de itens por lote e um tamanho de caixa
+k >= 2, conte quantos pares de lotes podem ser encaixotados sem sobras.
+Um par é válido quando a soma das duas quantidades é divisível por k.
+Um mesmo par pode preencher várias caixas e ainda conta como um só par.
+
+Cada par tem índices (i, j) com i < j. Os índices começam em zero.
+Os lotes podem estar em posições distantes. Quantidades repetidas em
+posições diferentes representam lotes distintos. Um lote pode aparecer
+em mais de um par. Com menos de dois lotes, retorne 0.
+
+Assinatura
+pub fn contar_pares_de_lotes(quantidades: &[u32], k: u32) -> u64
+
+Exemplos
+quantidades = [1, 4, 2, 3, 6], k = 5 -> 3
+  (0, 1) usa 1 + 4 = 5
+  (1, 4) usa 4 + 6 = 10
+  (2, 3) usa 2 + 3 = 5
+
+quantidades = [2, 2, 2, 2], k = 4 -> 6
+quantidades = [5, 10, 1], k = 5 -> 1
+quantidades = [1, 1, 1], k = 5 -> 0
+quantidades = [5], k = 5 -> 0
+
+Meta de desempenho
+Lide com até 200.000 lotes sem testar todos os pares individualmente.

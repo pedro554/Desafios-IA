@@ -1,0 +1,21 @@
+Desafio de lógica de 02/12/2026 · Python
+Distâncias até uma venda maior
+
+Dada uma lista de valores de vendas em ordem cronológica, retorne uma lista
+com a mesma quantidade de posições. Para cada venda, procure a primeira
+venda posterior com valor estritamente maior. Se ela estiver na posição j
+e a venda atual na posição i, registre j - i. Se não houver uma venda maior
+depois, registre 0. Valores iguais não contam.
+
+Assinatura
+def distancias_ate_venda_maior(valores: list[int]) -> list[int]:
+
+Exemplos
+[500, 300, 400, 700, 600] -> [3, 1, 1, 0, 0]
+[400, 400, 450, 900] -> [2, 1, 1, 0]
+[] -> []
+[100] -> [0]
+[250, 250, 250] -> [0, 0, 0]
+
+No primeiro exemplo, a primeira venda acima de 500 é a de 700, três
+posições adiante. A venda de 300 encontra 400 logo na posição seguinte.
