@@ -1,0 +1,36 @@
+Desafio de lógica - 04/12/2026
+
+Linguagem: Delphi
+Título: Menor carga máxima por dia
+
+Você precisa transportar uma sequência de pacotes em até Dias dias.
+O array Pesos contém o peso de cada pacote, na ordem de transporte.
+
+Mantenha a ordem original dos pacotes. Cada pacote deve ser transportado
+inteiro em um único dia. Em cada dia você pode transportar zero ou mais
+pacotes consecutivos, desde que a soma dos seus pesos caiba na capacidade
+diária escolhida.
+
+Retorne a menor capacidade diária que permite transportar todos os pacotes
+dentro do prazo.
+
+Assinatura:
+
+function MenorCargaMaxima(const Pesos: TArray<Integer>; Dias: Integer): Int64;
+
+Exemplos:
+
+Pesos = [7, 2, 5, 10, 8], Dias = 2 -> 18
+Dia 1: [7, 2, 5] (14). Dia 2: [10, 8] (18).
+
+Pesos = [2, 8, 2, 8, 2], Dias = 3 -> 10
+Distribuição possível: [2, 8], [2, 8], [2].
+
+Pesos = [5, 5, 5], Dias = 2 -> 10
+
+Pesos = [1500000000, 1500000000], Dias = 1 -> 3000000000
+
+Condições:
+
+- Considere pelo menos um pacote, pesos inteiros positivos e Dias >= 1.
+- A soma dos pesos pode ultrapassar o limite de Integer.
