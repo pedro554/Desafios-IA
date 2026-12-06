@@ -1,0 +1,27 @@
+Desafio de lógica de 05/12/2026 — Python
+Mínimo de conferências
+
+Dada uma lista de janelas de disponibilidade, cada uma representada por
+(inicio, fim), determine o menor número de conferências necessário para
+atender a todas as janelas.
+
+Cada conferência é marcada em um único horário inteiro. Uma janela é
+atendida se houver pelo menos uma conferência em um horário t tal que
+inicio <= t <= fim. Uma mesma conferência pode atender várias janelas.
+
+As janelas podem vir em qualquer ordem. Os dois extremos são inclusivos
+e inicio pode ser igual a fim. Uma lista vazia requer zero conferências.
+
+Assinatura
+def min_conferencias(janelas: list[tuple[int, int]]) -> int:
+
+Exemplos
+[(1, 4), (2, 5), (5, 7), (6, 8)] -> 2
+[(4, 8), (1, 4), (4, 4)] -> 1
+[(1, 2), (2, 3), (3, 4)] -> 2
+[(1, 10), (1, 2), (8, 9)] -> 2
+[] -> 0
+
+No segundo exemplo, uma conferência no horário 4 atende às três janelas.
+No quarto, as janelas (1, 2) e (8, 9) são disjuntas. Duas conferências,
+por exemplo nos horários 2 e 8, também atendem à janela (1, 10).
