@@ -1,0 +1,23 @@
+Desafio de lógica de 06/12/2026 — Rust
+Distâncias até um aumento de leitura
+
+Dada uma sequência de leituras em ordem cronológica e um limite de aumento,
+retorne um vetor com o mesmo tamanho da sequência.
+
+Para cada posição i, encontre a primeira posição j, estritamente posterior
+a i, em que a leitura seja pelo menos leituras[i] + limite. Se essa posição
+existir, registre j - i. Caso contrário, registre 0.
+
+As leituras podem ser negativas ou se repetir. Um aumento exatamente igual
+ao limite atende à condição.
+
+Assinatura
+pub fn distancias_ate_aumento(leituras: &[i32], limite: i32) -> Vec<usize>
+
+Exemplos
+([10, 13, 11, 16, 18], 4) -> [3, 3, 1, 0, 0]
+([-5, -2, -2, 1], 3) -> [1, 2, 1, 0]
+([9, 7, 5], 1) -> [0, 0, 0]
+
+No primeiro exemplo, a leitura 10 precisa alcançar pelo menos 14. A primeira
+leitura que atende a essa condição é 16, três posições depois.
