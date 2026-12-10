@@ -1,0 +1,41 @@
+Desafio de lógica - 07/12/2026
+
+Linguagem: Delphi
+Título: Maior faturamento com serviços sem sobreposição
+
+Você recebeu uma lista de serviços. Cada serviço tem um horário de início,
+um horário de fim e um valor em centavos. Escolha quais serviços aceitar
+para obter o maior faturamento possível.
+
+Você só pode executar um serviço por vez. Um serviço pode começar no
+mesmo horário em que outro termina. Em uma sequência válida, o fim de
+cada serviço deve ser menor ou igual ao início do próximo.
+
+Retorne a soma dos valores dos serviços escolhidos. Para uma lista
+vazia, retorne 0.
+
+Assinatura:
+
+function MaiorFaturamento(AServicos: TArray<TServico>): Int64;
+
+Cada TServico tem os campos Inicio, Fim e ValorCentavos, do tipo Integer.
+
+Exemplos (Início, Fim, ValorCentavos):
+
+[(3, 6, 70), (1, 3, 50), (1, 6, 100), (6, 8, 30)] -> 150
+Escolha (1, 3, 50), (3, 6, 70) e (6, 8, 30).
+
+[(0, 2, 40), (2, 4, 40), (0, 4, 100)] -> 100
+O serviço de 100 rende mais que os dois serviços de 40 juntos.
+
+[(2, 5, 30), (2, 5, 90), (5, 7, 10)] -> 100
+Escolha o serviço de 90 e, em seguida, o de 10.
+
+[] -> 0
+
+Condições:
+
+- Os serviços podem chegar em qualquer ordem.
+- Considere Inicio < Fim e ValorCentavos >= 0.
+- O total pode ultrapassar o limite de Integer.
+- Busque uma solução com tempo O(n log n), em que n é o número de serviços.
