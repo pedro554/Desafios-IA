@@ -38,3 +38,5 @@ __recovery/
 # Rust
 target/
 python/.idea/
+*.dproj
+*.res
