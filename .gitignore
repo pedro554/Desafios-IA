@@ -40,3 +40,4 @@ target/
 python/.idea/
 *.dproj
 *.res
+.idea
