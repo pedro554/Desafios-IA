@@ -41,3 +41,4 @@ python/.idea/
 *.dproj
 *.res
 .idea
+*.skincfg
